@@ -1,0 +1,11 @@
+<ng-container *ngIf="product.price>300 then template1 else template2" ></ng-container> 
+
+<ng-template #template1>
+    <button [disabled]=enableDisableFlag (click)="clickChildMe()">Check Availability</button>
+</ng-template>
+
+<ng-template #template2>
+    <p>No course available to buy</p>
+</ng-template>
+
+

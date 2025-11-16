@@ -1,0 +1,22 @@
+<p>{{title}}</p>
+<button (click)="ToggleAvailabilityVerification()">Toggle check for availability</button>
+<table border="1">
+    <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Check Availability</th>  
+    </tr>
+    <tr *ngFor="let product of products">
+        <td>{{product.id}}</td>
+        <td>{{product.name}}</td>
+        <td>{{product.description}}</td>
+        <td>{{product.quantity}}</td>
+        <td>{{product.price}}</td>
+        <td>
+            <app-alert-details [product]="product" [enableDisableFlag]="enableDisableFlag" (notifyParent)="clickMe(product)"></app-alert-details>
+        </td>
+    </tr>
+</table>
